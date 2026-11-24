@@ -12,7 +12,8 @@ const createPayment = asyncHandler(async (req, res) => {
 
   let subtotal = 0;
   for (const item of items) {
-    const product = await Coffee.findById(item.product);
+    const productId = item.product || item.productId;
+    const product = await Coffee.findById(productId);
     if (!product) throw new ApiError(404, 'Product not found during payment init');
     subtotal += product.price * item.quantity;
   }

@@ -1,4 +1,5 @@
-require('dotenv').config();
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '../.env') });
 const mongoose = require('mongoose');
 const Coffee = require('./models/Coffee.model');
 
@@ -18,8 +19,8 @@ const sampleCoffees = [
       'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=800'
     ],
     stock: 60,
-    rating: 4.9,
-    reviewCount: 38,
+    rating: 0,
+    reviewCount: 0,
     featured: true,
     active: true,
   },
@@ -37,8 +38,8 @@ const sampleCoffees = [
       'https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&q=80&w=800'
     ],
     stock: 45,
-    rating: 4.8,
-    reviewCount: 52,
+    rating: 0,
+    reviewCount: 0,
     featured: true,
     active: true,
   },
@@ -56,8 +57,8 @@ const sampleCoffees = [
       'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&q=80&w=800'
     ],
     stock: 80,
-    rating: 4.7,
-    reviewCount: 29,
+    rating: 0,
+    reviewCount: 0,
     featured: true,
     active: true,
   },
@@ -75,8 +76,8 @@ const sampleCoffees = [
       'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&q=80&w=800'
     ],
     stock: 30,
-    rating: 4.9,
-    reviewCount: 64,
+    rating: 0,
+    reviewCount: 0,
     featured: true,
     active: true,
   },
@@ -94,8 +95,8 @@ const sampleCoffees = [
       'https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&q=80&w=800'
     ],
     stock: 40,
-    rating: 4.8,
-    reviewCount: 41,
+    rating: 0,
+    reviewCount: 0,
     featured: false,
     active: true,
   },
@@ -113,8 +114,8 @@ const sampleCoffees = [
       'https://images.unsplash.com/photo-1551033406-611cf9a28f67?auto=format&fit=crop&q=80&w=800'
     ],
     stock: 100,
-    rating: 4.6,
-    reviewCount: 22,
+    rating: 0,
+    reviewCount: 0,
     featured: false,
     active: true,
   },
@@ -132,8 +133,8 @@ const sampleCoffees = [
       'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&q=80&w=800'
     ],
     stock: 50,
-    rating: 4.8,
-    reviewCount: 31,
+    rating: 0,
+    reviewCount: 0,
     featured: false,
     active: true,
   },
@@ -151,8 +152,8 @@ const sampleCoffees = [
       'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&q=80&w=800'
     ],
     stock: 25,
-    rating: 4.9,
-    reviewCount: 47,
+    rating: 0,
+    reviewCount: 0,
     featured: true,
     active: true,
   },
@@ -170,8 +171,8 @@ const sampleCoffees = [
       'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&q=80&w=800'
     ],
     stock: 20,
-    rating: 4.9,
-    reviewCount: 56,
+    rating: 0,
+    reviewCount: 0,
     featured: false,
     active: true,
   },
@@ -189,8 +190,8 @@ const sampleCoffees = [
       'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&q=80&w=800'
     ],
     stock: 18,
-    rating: 5.0,
-    reviewCount: 19,
+    rating: 0,
+    reviewCount: 0,
     featured: true,
     active: true,
   }

@@ -1,13 +1,11 @@
-require('dotenv').config();
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '../.env') });
 const http = require('http');
 const { Server } = require('socket.io');
 const app = require('./app');
 const connectDB = require('./config/db');
 
 const PORT = process.env.PORT || 5000;
-
-// Connect Database
-connectDB();
 
 // Create HTTP Server & Socket.IO
 const server = http.createServer(app);
@@ -38,10 +36,21 @@ io.on('connection', (socket) => {
   });
 });
 
-server.listen(PORT, () => {
-  console.log(`\n======================================================`);
-  console.log(`☕ BREW HAVEN BACKEND SERVER RUNNING ON PORT ${PORT}`);
-  console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
-  console.log(`API URL: http://localhost:${PORT}/api`);
-  console.log(`======================================================\n`);
-});
+const startServer = async () => {
+  try {
+    await connectDB();
+
+    server.listen(PORT, () => {
+      console.log(`\n======================================================`);
+      console.log(`☕ BREW HAVEN BACKEND SERVER RUNNING ON PORT ${PORT}`);
+      console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
+      console.log(`API URL: http://localhost:${PORT}/api`);
+      console.log(`======================================================\n`);
+    });
+  } catch (error) {
+    console.error(`\nBackend startup failed: ${error.message}`);
+    process.exit(1);
+  }
+};
+
+startServer();

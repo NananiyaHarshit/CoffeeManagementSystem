@@ -15,6 +15,11 @@ export const getProductReviewsApi = async (productId) => {
   return response.data;
 };
 
+export const checkReviewEligibilityApi = async (productId) => {
+  const response = await api.get(`/reviews/${productId}/eligibility`);
+  return response.data;
+};
+
 export const submitReviewApi = async (reviewData) => {
   const response = await api.post('/reviews', reviewData);
   return response.data;
