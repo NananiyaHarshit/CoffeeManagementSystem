@@ -24,9 +24,15 @@ const Login = () => {
 
     try {
       setLoading(true);
-      await login({ email, password });
+      const data = await login({ email, password });
       toast.success('Welcome back to Brew Haven!');
-      navigate('/');
+      if (data?.user?.role === 'admin') {
+        navigate('/admin');
+      } else if (data?.user?.role === 'delivery') {
+        navigate('/delivery');
+      } else {
+        navigate('/');
+      }
     } catch (err) {
       toast.error(err.response?.data?.message || 'Login failed. Please check credentials.');
     } finally {

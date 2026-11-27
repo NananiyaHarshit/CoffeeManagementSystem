@@ -19,6 +19,18 @@ import Chat from '../pages/Chat';
 import PaymentSuccess from '../pages/PaymentSuccess';
 import ProtectedRoute from './ProtectedRoute';
 
+// Admin Pages
+import AdminDashboard from '../pages/admin/AdminDashboard';
+import AdminCoffees from '../pages/admin/AdminCoffees';
+import AdminOrders from '../pages/admin/AdminOrders';
+import AdminDeliveryPartners from '../pages/admin/AdminDeliveryPartners';
+import AdminUsers from '../pages/admin/AdminUsers';
+
+// Delivery Pages
+import DeliveryDashboard from '../pages/delivery/DeliveryDashboard';
+import DeliveryOrders from '../pages/delivery/DeliveryOrders';
+import DeliveryDeliveries from '../pages/delivery/DeliveryDeliveries';
+
 const AppRoutes = () => {
   return (
     <Routes>
@@ -31,7 +43,7 @@ const AppRoutes = () => {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
 
-      {/* Protected Routes */}
+      {/* Protected Customer Routes */}
       <Route
         path="/profile"
         element={
@@ -83,6 +95,74 @@ const AppRoutes = () => {
         }
       />
       <Route path="/payment-success" element={<PaymentSuccess />} />
+
+      {/* Protected Admin Routes */}
+      <Route
+        path="/admin"
+        element={
+          <ProtectedRoute allowedRoles={['admin']}>
+            <AdminDashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/coffees"
+        element={
+          <ProtectedRoute allowedRoles={['admin']}>
+            <AdminCoffees />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/orders"
+        element={
+          <ProtectedRoute allowedRoles={['admin']}>
+            <AdminOrders />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/delivery-partners"
+        element={
+          <ProtectedRoute allowedRoles={['admin']}>
+            <AdminDeliveryPartners />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/users"
+        element={
+          <ProtectedRoute allowedRoles={['admin']}>
+            <AdminUsers />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* Protected Delivery Partner Routes */}
+      <Route
+        path="/delivery"
+        element={
+          <ProtectedRoute allowedRoles={['delivery']}>
+            <DeliveryDashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/delivery/orders"
+        element={
+          <ProtectedRoute allowedRoles={['delivery']}>
+            <DeliveryOrders />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/delivery/deliveries"
+        element={
+          <ProtectedRoute allowedRoles={['delivery']}>
+            <DeliveryDeliveries />
+          </ProtectedRoute>
+        }
+      />
 
       <Route path="*" element={<Home />} />
     </Routes>

@@ -55,6 +55,16 @@ const getCoffees = asyncHandler(async (req, res) => {
   });
 });
 
+const getAllCoffeesAdmin = asyncHandler(async (req, res) => {
+  const coffees = await Coffee.find({}).sort({ createdAt: -1 });
+
+  res.status(200).json({
+    success: true,
+    count: coffees.length,
+    coffees,
+  });
+});
+
 const getCoffeeById = asyncHandler(async (req, res) => {
   const coffee = await Coffee.findById(req.params.id);
 
@@ -105,6 +115,7 @@ const deleteCoffee = asyncHandler(async (req, res) => {
 
 module.exports = {
   getCoffees,
+  getAllCoffeesAdmin,
   getCoffeeById,
   createCoffee,
   updateCoffee,

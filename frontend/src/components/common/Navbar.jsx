@@ -177,7 +177,34 @@ const Navbar = () => {
                     <div className="px-3 py-2 border-b border-cream">
                       <p className="text-xs font-bold text-dark-espresso">{user.name}</p>
                       <p className="text-[11px] text-coffee-brown/70 truncate">{user.email}</p>
+                      {user.role !== 'user' && (
+                        <span className="mt-1 inline-block rounded-full bg-caramel/15 px-2 py-0.5 text-[10px] font-bold uppercase text-caramel">
+                          {user.role}
+                        </span>
+                      )}
                     </div>
+
+                    {user.role === 'admin' && (
+                      <Link
+                        to="/admin"
+                        onClick={() => setUserDropdownOpen(false)}
+                        className="flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-caramel hover:bg-cream rounded-xl transition-colors mt-1"
+                      >
+                        <FiSettings className="h-4 w-4 text-caramel" />
+                        Admin Dashboard
+                      </Link>
+                    )}
+
+                    {user.role === 'delivery' && (
+                      <Link
+                        to="/delivery"
+                        onClick={() => setUserDropdownOpen(false)}
+                        className="flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-caramel hover:bg-cream rounded-xl transition-colors mt-1"
+                      >
+                        <FiTruck className="h-4 w-4 text-caramel" />
+                        Delivery Dashboard
+                      </Link>
+                    )}
 
                     <Link
                       to="/profile"

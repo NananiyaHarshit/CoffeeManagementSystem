@@ -8,4 +8,12 @@ const adminOnly = (req, res, next) => {
   }
 };
 
-module.exports = { adminOnly };
+const deliveryOnly = (req, res, next) => {
+  if (req.user && req.user.role === 'delivery') {
+    next();
+  } else {
+    throw new ApiError(403, 'Access denied: Delivery partner privilege required');
+  }
+};
+
+module.exports = { adminOnly, deliveryOnly };

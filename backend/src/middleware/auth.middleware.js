@@ -24,6 +24,10 @@ const protect = asyncHandler(async (req, res, next) => {
       throw new ApiError(401, 'User account no longer exists');
     }
 
+    if (user.isActive === false) {
+      throw new ApiError(403, 'Your account has been deactivated by the administrator');
+    }
+
     req.user = user;
     next();
   } catch (error) {

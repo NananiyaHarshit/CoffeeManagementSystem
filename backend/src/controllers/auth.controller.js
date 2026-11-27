@@ -63,6 +63,10 @@ const loginUser = asyncHandler(async (req, res) => {
     throw new ApiError(401, 'Invalid email or password');
   }
 
+  if (user.isActive === false) {
+    throw new ApiError(403, 'Your account has been deactivated by the administrator');
+  }
+
   const token = generateToken(user._id);
 
   // Send login alert

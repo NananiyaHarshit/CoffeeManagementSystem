@@ -80,6 +80,11 @@ const orderSchema = new mongoose.Schema(
       default: 'Order Placed',
     },
     trackingHistory: [trackingStatusSchema],
+    deliveryPartner: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      default: null,
+    },
     estimatedDelivery: { type: String, default: '30-45 mins' },
   },
   { timestamps: true }
